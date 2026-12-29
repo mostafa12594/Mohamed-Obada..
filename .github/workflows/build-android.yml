@@ -8,6 +8,9 @@ on:
 jobs:
   build-apk:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -36,11 +39,14 @@ jobs:
         run: npx cap sync android
 
       - name: Install and verify Mohamed Obada launcher icons
-        run: python .github/scripts/install_android_icons.py
+        run: |
+          pwd
+          ls -la .github/scripts
+          python "${{ github.workspace }}/.github/scripts/install_android_icons.py"
 
       - name: Build debug APK
+        working-directory: android
         run: |
-          cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
